@@ -68,5 +68,6 @@ describe('TaskCard', () => {
         mockTask._rev,
       ),
     );
+
   });
 });
