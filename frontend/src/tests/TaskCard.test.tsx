@@ -61,7 +61,6 @@ describe('TaskCard', () => {
     );
 
     await user.click(await screen.findByRole('button', { name: 'Delete task' }));
-
     await waitFor(() =>
       expect(tasksApi.deleteTask).toHaveBeenCalledWith(
         mockTask._id,
