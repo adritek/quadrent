@@ -5,6 +5,8 @@ export type Quadrant =
   | 'not-urgent-not-important'
   | null;
 
+export const TASK_LIST_DROP_ID = 'task-list';
+
 export interface Task {
   _id: string;
   _rev: string;
