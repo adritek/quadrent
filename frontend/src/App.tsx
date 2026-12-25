@@ -5,8 +5,8 @@ import { useWakeUp } from './hooks/useWakeUp.js';
 import { TaskInput } from './components/TaskInput.js';
 import { TaskList } from './components/TaskList.js';
 import { QuadrantGrid } from './components/QuadrantGrid.js';
-import type { Quadrant } from './types/task.js';
 import { DevPanel } from './mocks/DevPanel.js';
+import { getDropQuadrant } from './utils/dnd.js';
 
 export default function App() {
   const { isWakingUp, wakeupError } = useWakeUp();
@@ -46,7 +46,9 @@ export default function App() {
 
     if (!task) return;
 
-    const quadrant = over.id as Quadrant;
+    const quadrant = getDropQuadrant(over.id);
+    if (quadrant === undefined) return;
+
     void moveTask(taskId, task._rev, quadrant);
   };
 
