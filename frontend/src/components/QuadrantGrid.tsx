@@ -2,7 +2,7 @@ import { QuadrantBox } from './QuadrantBox.js';
 
 export const QuadrantGrid = () => {
   return (
-    <div className="grid h-full grid-cols-2 grid-rows-2 gap-3 p-3">
+    <div className="grid h-full min-h-0 grid-cols-2 grid-rows-2 gap-3 overflow-hidden p-3">
       <QuadrantBox
         title="Urgent & Important (DO)"
         quadrant="urgent-important"
