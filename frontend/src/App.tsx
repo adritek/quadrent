@@ -66,7 +66,7 @@ export default function App() {
         </aside>
 
         {/* Right — quadrant grid */}
-        <main className="flex-1">
+        <main className="min-h-0 flex-1">
           <QuadrantGrid />
         </main>
         <DevPanel onRefetch={refetch} />
