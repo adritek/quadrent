@@ -62,4 +62,26 @@ describe('Quadrant box', () => {
     expect(await screen.findByText('Write tests')).toBeInTheDocument();
     expect(screen.queryByText('Check emails')).not.toBeInTheDocument();
   });
+
+  it('contains the task list within a scrollable quadrant', async () => {
+    render(
+      <TaskProvider>
+        <DndContext>
+          <QuadrantBox
+            title="Urgent & Important"
+            quadrant="urgent-important"
+          />
+        </DndContext>
+      </TaskProvider>,
+    );
+
+    await screen.findByText('Write tests');
+    const taskList = screen.getByRole('list');
+    expect(taskList).toHaveClass('overflow-y-auto');
+    expect(taskList).toHaveClass('min-h-0');
+
+    const quadrant = screen.getByText('Urgent & Important').parentElement;
+    expect(quadrant).toHaveClass('overflow-hidden');
+    expect(quadrant).toHaveClass('min-h-0');
+  });
 });

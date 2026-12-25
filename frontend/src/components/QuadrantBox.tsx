@@ -24,12 +24,12 @@ export const QuadrantBox = ({
   return (
     <div
       ref={setNodeRef}
-      className={`flex flex-col rounded border-2 p-3 transition-colors ${isOver ? 'brightness-95' : ''} ${className}`}
+      className={`flex min-h-0 flex-col overflow-hidden rounded border-2 p-3 transition-colors ${isOver ? 'brightness-95' : ''} ${className}`}
     >
       <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide">
         {title}
       </h2>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
         {assigned.map((task) => (
           <TaskCard key={task._id} taskId={task._id} />
         ))}
