@@ -1,13 +1,8 @@
 import { TaskCard } from './TaskCard.js';
-import type { Task } from '../types/task.js';
+import { useTaskContext } from '../context/TaskContext.js';
 
-interface TaskListProps {
-  tasks: Task[];
-  isLoading: boolean;
-  error: string | null;
-}
-
-export const TaskList = ({ tasks, isLoading, error }: TaskListProps) => {
+export const TaskList = () => {
+  const { tasks, isLoading, error } = useTaskContext();
   const unassigned = tasks.filter((t) => t.quadrant === null);
 
   if (isLoading) return <p className="p-4 text-sm text-gray-500">Loading...</p>;
@@ -19,7 +14,7 @@ export const TaskList = ({ tasks, isLoading, error }: TaskListProps) => {
         <p className="text-sm text-gray-400 p-2">No tasks yet</p>
       )}
       {unassigned.map((task) => (
-        <TaskCard key={task._id} task={task} />
+        <TaskCard key={task._id} taskId={task._id} />
       ))}
     </ul>
   );

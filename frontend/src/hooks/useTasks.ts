@@ -1,5 +1,10 @@
 import { useState, useEffect } from 'react';
-import { getTasks, createTask, updateTaskQuadrant } from '../api/tasks.js';
+import {
+  getTasks,
+  createTask,
+  deleteTask,
+  updateTaskQuadrant,
+} from '../api/tasks.js';
 import type { Task, CreateTaskInput } from '../types/task.js';
 
 interface UseTasksReturn {
@@ -8,17 +13,20 @@ interface UseTasksReturn {
   error: string | null;
   addTask: (input: CreateTaskInput) => Promise<void>;
   moveTask: (id: string, rev: string, quadrant: Task['quadrant']) => Promise<void>;
+  refetch: () => void;
+  removeTask: (id: string, rev: string) => Promise<void>;
 }
 
 export const useTasks = (): UseTasksReturn => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
 
-    const load = async (): Promise<void> => {
+    const load = async () => {
       try {
         setIsLoading(true);
         setError(null);
@@ -36,7 +44,9 @@ export const useTasks = (): UseTasksReturn => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshKey]);
+
+  const refetch = () => setRefreshKey((k) => k + 1);
 
   const addTask = async (input: CreateTaskInput): Promise<void> => {
     const newTask = await createTask(input);
@@ -51,5 +61,17 @@ export const useTasks = (): UseTasksReturn => {
     const updatedTask = await updateTaskQuadrant(id, rev, quadrant);
     setTasks((prev) => prev.map((task) => (task._id === id ? updatedTask : task)));
   };
-  return { tasks, isLoading, error, addTask, moveTask };
+
+  const removeTask = async (id: string, rev: string): Promise<void> => {
+    try {
+      await deleteTask(id, rev);
+      console.log(`Task ${id} deleted from server`);
+      setTasks((prev) => prev.filter((task) => task._id !== id));
+      console.log(`Task ${id} removed from local state`);
+    } catch (error) {
+      console.error(`Failed to delete task: ${id}`, error);
+    }
+  };
+
+  return { tasks, isLoading, error, removeTask, addTask, moveTask, refetch };
 };
