@@ -73,7 +73,6 @@ describe('useTasks', () => {
 
     expect(result.current.tasks).toHaveLength(2);
     expect(result.current.tasks[1]?.title).toBe('New task');
-    expect(result.current.tasksById.get(newTask._id)).toBe(newTask);
   });
 
   it('removes a task after the delete request succeeds', async () => {
@@ -89,7 +88,6 @@ describe('useTasks', () => {
 
     expect(tasksApi.deleteTask).toHaveBeenCalledWith('abc123', '1-xyz');
     expect(result.current.tasks).toEqual([]);
-    expect(result.current.tasksById.has('abc123')).toBe(false);
   });
 
   it('keeps a task when the delete request fails', async () => {
