@@ -8,8 +8,8 @@ interface TaskCardProps {
 }
 
 export const TaskCard = ({ taskId }: TaskCardProps) => {
-  const { tasks, removeTask } = useTaskContext();
-  const task = tasks.find((currentTask) => currentTask._id === taskId);
+  const { tasksById, removeTask } = useTaskContext();
+  const task = tasksById.get(taskId);
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable(
     {
       id: taskId,
