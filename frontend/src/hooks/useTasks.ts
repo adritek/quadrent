@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   getTasks,
   createTask,
@@ -9,6 +9,7 @@ import type { Task, CreateTaskInput } from '../types/task.js';
 
 interface UseTasksReturn {
   tasks: Task[];
+  tasksById: ReadonlyMap<Task['_id'], Task>;
   isLoading: boolean;
   error: string | null;
   addTask: (input: CreateTaskInput) => Promise<void>;
@@ -22,6 +23,15 @@ export const useTasks = (): UseTasksReturn => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
+
+  const tasksById = useMemo(() => {
+    const index = new Map<Task['_id'], Task>();
+    for (const task of tasks) {
+      // Keep the first match, as Array.find did.
+      if (!index.has(task._id)) index.set(task._id, task);
+    }
+    return index;
+  }, [tasks]);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,5 +83,5 @@ export const useTasks = (): UseTasksReturn => {
     }
   };
 
-  return { tasks, isLoading, error, removeTask, addTask, moveTask, refetch };
+  return { tasks, tasksById, isLoading, error, removeTask, addTask, moveTask, refetch };
 };
